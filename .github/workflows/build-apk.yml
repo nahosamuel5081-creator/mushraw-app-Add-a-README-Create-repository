@@ -24,6 +24,8 @@ jobs:
         run: |
           mkdir www
           cp index.html www/
+          if [ -d img ]; then cp -r img www/; fi
+          if [ -d audio ]; then cp -r audio www/; fi
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.mushraw.app",
